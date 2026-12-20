@@ -136,7 +136,7 @@ def load_telemetry() -> dict:
     # Only overwrite private-scoped totals when the token can actually read private scope.
     if isinstance(priv, int) and priv > 0:
         data["private_repos"] = priv
-        data["total_repos"] = total
+    data["total_repos"] = data["public_repos"] + data["private_repos"]
     if isinstance(restricted, int) and restricted > 0:
         data["contributions_1y"] = contrib
 
